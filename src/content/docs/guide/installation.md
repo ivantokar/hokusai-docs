@@ -19,6 +19,8 @@ On macOS:
 
 ```bash
 brew install vips cairo pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 ```
 
 On Debian 13 or Ubuntu 25.10 and newer, whose libvips is 8.16 or later:

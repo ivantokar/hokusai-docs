@@ -10,6 +10,8 @@ On macOS, Hokusai links libvips and Cairo from the system, in practice from Home
 ```bash
 brew install vips cairo pkg-config
 brew install pango        # only if you use HokusaiPDF
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 ```
 
 Hokusai needs macOS 13 or later, Swift 6.0 or later, libvips 8.16+ and Cairo 1.16+. Check what you got:

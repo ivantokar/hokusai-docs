@@ -38,6 +38,8 @@ docker compose up hummingbird    # http://localhost:8082
 
 ```sh
 brew install vips cairo pango pkg-config
+# libvips з Homebrew потребує libarchive (keg-only): підкажіть pkg-config, де він
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 cd vapor-server && swift run App          # http://127.0.0.1:8081
 # або
 cd hummingbird-server && swift run App    # http://127.0.0.1:8082
