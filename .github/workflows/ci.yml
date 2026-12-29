@@ -65,6 +65,8 @@ jobs:
         with:
           node-version: 22
       - run: brew install vips cairo pango pkg-config
+      # vips requires libarchive, which Homebrew keeps keg-only, so pkg-config cannot resolve vips without it.
+      - run: echo "PKG_CONFIG_PATH=$(brew --prefix libarchive)/lib/pkgconfig" >> "$GITHUB_ENV"
       - run: pkg-config --modversion vips cairo pangocairo
       - run: cp public/generated/manifest.json "$RUNNER_TEMP/committed-manifest.json"
       - name: Run all examples
