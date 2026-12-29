@@ -1,6 +1,6 @@
 ---
 pageId: integrations.macos
-translatedFrom: "0d32e81eb785"
+translatedFrom: "4dffbcb1c5ba"
 title: macOS
 description: Встановлення нативних бібліотек, збірка через SwiftPM, запуск виконуваних прикладів і розуміння попереджень лінкера.
 ---
@@ -11,6 +11,8 @@ description: Встановлення нативних бібліотек, зб�
 ```bash
 brew install vips cairo pkg-config
 brew install pango        # лише якщо використовуєте HokusaiPDF
+# libvips з Homebrew потребує libarchive (keg-only): підкажіть pkg-config, де він
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 ```
 
 Hokusai потребує macOS 13 або новішої, Swift 6.0 або новішого, libvips 8.16+ і Cairo 1.16+. Перевірте, що ви отримали:

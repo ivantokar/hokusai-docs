@@ -37,6 +37,8 @@ You need **Swift 6.2 or newer** and **libvips 8.16 or newer**. On macOS:
 
 ```sh
 brew install vips cairo pango pkg-config
+# Homebrew's libvips needs libarchive, which is keg-only: let pkg-config find it
+export PKG_CONFIG_PATH="$(brew --prefix libarchive)/lib/pkgconfig:$PKG_CONFIG_PATH"
 cd vapor-server && swift run App          # http://127.0.0.1:8081
 # or
 cd hummingbird-server && swift run App    # http://127.0.0.1:8082
