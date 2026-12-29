@@ -1,6 +1,6 @@
 ---
 pageId: integrations.examples
-translatedFrom: "98eb3792ed25"
+translatedFrom: "13d26b4bb839"
 title: Приклади
 description: Запустіть демо на Vapor або Hummingbird, спробуйте пісочницю для macOS, протестуйте їх і перенесіть код у власний застосунок.
 ---
